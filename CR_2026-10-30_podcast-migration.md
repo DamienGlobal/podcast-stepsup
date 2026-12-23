@@ -23,7 +23,7 @@ L'adresse du serveur ne figure pas ici : elle est dans `.passage-serveur/adresse
 
 ## Étape 2 : serveur
 
-- **Socle** : installé par `bootstrap/installer.sh` du dépôt `stepsup-fr/serveur`, depuis `main`. L'utilisateur `steps` a été créé et sa connexion par clé contrôlée avant la fermeture de root et des mots de passe.
+- **Socle** : installé par `bootstrap/installer.sh` du dépôt `stepsup-fr/serveur`, depuis `main`. Un utilisateur dédié a été créé et sa connexion par clé contrôlée avant la fermeture de root et des mots de passe.
 - **Système** :
   - mises à jour de sécurité automatiques ;
   - fuseau Europe/Paris, sur le serveur et dans le conteneur ;
@@ -33,13 +33,10 @@ L'adresse du serveur ne figure pas ici : elle est dans `.passage-serveur/adresse
   - Contrôlé depuis l'ordinateur sans tunnel : port injoignable.
   - Mêmes outils dans le conteneur : ffmpeg et ffprobe 8.1.1, git 2.55.0.
 - **Routines** à la minute 45 : sauvegarde 03:45, redémarrage éventuel 04:45, nettoyage le dimanche à 05:45.
-- **Empreintes de la clé d'hôte du serveur**, acceptées à la première connexion :
-  - ED25519 `SHA256:hmyUOoLunWDIICDkMpOBk4YM14RIoFwbtRC5uZpT8Eo`
-  - ECDSA `SHA256:NvBjcHl47qSSQxVVblZrzhdaV4RhIp5qAHVZoogcdw8`
-  - RSA `SHA256:bksWxTXpIu8tzHGvIc7dmo9Am6zkWOmbL5om1muiV8I`
+- **Clé d'hôte du serveur** : acceptée à la première connexion ; ses empreintes sont gardées hors de ce dépôt public.
 - **Clés** :
   - clé de la séance : `~/.ssh/stepsup_serveur`, dédiée à ce serveur ;
-  - clé de déploiement, enregistrée en lecture seule sur `stepsup-fr/serveur` : `SHA256:cwl+IkiwMxsyoFvpF4fLxXECGzA5Y34gVVHeMiLP9G8` ;
+  - clé de déploiement, enregistrée en lecture seule sur `stepsup-fr/serveur` ;
   - clé de l'agent : enregistrée dans le Worker « interface ».
 - **Mise en service** : `serveur.conf` est complété (interface, clés enregistrées). Le premier relevé de l'agent a été accepté, puis la version 8d41ca1 appliquée après « Déployer ».
 - **`verifier.sh`** : tout est OK sauf « aucun port exposé hors SSH », à cause du client DHCP de l'hôte (UDP 68). C'est un faux positif, corrigé par la pull request ci-dessous.
@@ -83,7 +80,7 @@ L'adresse du serveur ne figure pas ici : elle est dans `.passage-serveur/adresse
 - **Liens « Produire quand même », « Relancer » et tableau de bord** : ils pointent toujours vers `http://localhost:5678`, donc vers le serveur, **seulement quand le tunnel est ouvert sur l'ordinateur**. Sans tunnel, ils ne mènent nulle part ; ils ne tombent jamais sur le n8n de l'ordinateur. Les boutons de validation par téléphone passent par le service de validation et marchent sans tunnel. Commande du tunnel :
 
   ```
-  ssh -i ~/.ssh/stepsup_serveur -o IdentitiesOnly=yes -N -L 5678:127.0.0.1:5678 steps@ADRESSE_DU_SERVEUR
+  ssh -i ~/.ssh/stepsup_serveur -o IdentitiesOnly=yes -N -L 5678:127.0.0.1:5678 UTILISATEUR@ADRESSE_DU_SERVEUR
   ```
 
 - **Copie hors du serveur** (complément 5) :
